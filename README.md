@@ -24,7 +24,7 @@ Staff the evening peak around hour 17. Plan a smaller fleet in light rain, where
 
 ## Dashboard
 
-Live demo: pending deployment
+Live demo: https://bike-sharing-analytics.vercel.app
 
 ![Executive](docs/screenshots/executive.png)
 ![Drill-down](docs/screenshots/drill.png)
