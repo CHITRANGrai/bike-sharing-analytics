@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bike demand · Chitrang</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Hourly bike demand</h1>
+      <p class="sub">When Capital Bikeshare rentals rise, and who is riding.</p>
+    </div>
+    <nav>
+      <a class="active" href="index.html">Executive</a>
+      <a href="drill.html">Drill-down</a>
+      <a href="details.html">Details</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <div id="loading" class="loading">Loading hourly rentals…</div>
+    <div id="app" hidden>
+      <section class="filters">
+        <label>From<input id="from" type="date"></label>
+        <label>To<input id="to" type="date"></label>
+        <label>Year<select id="year"></select></label>
+        <label>Season<select id="season"></select></label>
+        <label>Weather<select id="weather"></select></label>
+        <label>Day type<select id="day"></select></label>
+      </section>
+      <div id="chip" class="chip" hidden></div>
+      <section class="kpis" id="kpis"></section>
+      <section class="grid">
+        <div class="card"><div id="hourChart" class="chart"></div></div>
+        <div class="card"><div id="monthChart" class="chart"></div></div>
+      </section>
+      <section class="grid">
+        <div class="card"><div id="weatherChart" class="chart"></div></div>
+        <div class="card insights" id="insights"></div>
+      </section>
+    </div>
+  </main>
+  <footer>Built by Chitrang · <a href="https://github.com/CHITRANGrai/bike-sharing-analytics">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

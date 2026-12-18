@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hour details · Chitrang</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Hour details</h1>
+      <p class="sub">Search, sort and export the filtered hours.</p>
+    </div>
+    <nav>
+      <a href="index.html">Executive</a>
+      <a href="drill.html">Drill-down</a>
+      <a class="active" href="details.html">Details</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+  <main>
+    <div id="loading" class="loading">Loading hourly rentals…</div>
+    <div id="app" hidden>
+      <section class="filters">
+        <label>From<input id="from" type="date"></label>
+        <label>To<input id="to" type="date"></label>
+        <label>Year<select id="year"></select></label>
+        <label>Season<select id="season"></select></label>
+        <label>Weather<select id="weather"></select></label>
+        <label>Search<input id="search" type="search" placeholder="Date or weather"></label>
+      </section>
+      <p><button id="export" type="button">Export CSV</button> <span id="count"></span></p>
+      <div class="card" style="overflow:auto">
+        <table>
+          <thead><tr>
+            <th data-key="dteday">Date</th><th data-key="hr">Hour</th><th data-key="season_label">Season</th>
+            <th data-key="weather_label">Weather</th><th data-key="day_type">Day</th><th data-key="casual">Casual</th>
+            <th data-key="registered">Registered</th><th data-key="cnt">Rides</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <footer>Built by Chitrang · <a href="https://github.com/CHITRANGrai/bike-sharing-analytics">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+table dim_season
+
+	column season_key
+		dataType: int64
+		sourceColumn: season_key
+
+	column season_label
+		dataType: string
+		sourceColumn: season_label
+
+	partition dim_season = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\bike-sharing-analytics\\powerbi\\csv\\dim_season.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted

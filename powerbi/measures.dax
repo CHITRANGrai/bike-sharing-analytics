@@ -1,0 +1,19 @@
+# Bike demand measures
+# Author: Chitrang
+
+Rides = SUM ( fact_hours[cnt] )
+Casual Rides = SUM ( fact_hours[casual] )
+Registered Rides = SUM ( fact_hours[registered] )
+Casual Share = DIVIDE ( [Casual Rides], [Rides] )
+Hours = COUNTROWS ( fact_hours )
+Rides per Hour = DIVIDE ( [Rides], [Hours] )
+Rides Prior Year = CALCULATE ( [Rides], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+Rides YoY = DIVIDE ( [Rides] - [Rides Prior Year], [Rides Prior Year] )
+Rides Prior Month = CALCULATE ( [Rides], DATEADD ( dim_date[date], -1, MONTH ) )
+Rides MoM = DIVIDE ( [Rides] - [Rides Prior Month], [Rides Prior Month] )
+Running Rides = CALCULATE ( [Rides], FILTER ( ALLSELECTED ( dim_date ), dim_date[date] <= MAX ( dim_date[date] ) ) )
+Share of Rides = DIVIDE ( [Rides], CALCULATE ( [Rides], ALLSELECTED ( fact_hours ) ) )
+Hour Rank = RANKX ( ALLSELECTED ( fact_hours[hr] ), [Rides per Hour], , DESC, DENSE )
+Moving Average Rides = AVERAGEX ( DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -7, DAY ), [Rides] )
+Clear Weather Rides = CALCULATE ( [Rides per Hour], fact_hours[weather_label] = "clear" )
+Rain Rides = CALCULATE ( [Rides per Hour], fact_hours[weather_label] = "light rain" )

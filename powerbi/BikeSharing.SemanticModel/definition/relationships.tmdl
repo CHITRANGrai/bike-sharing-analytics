@@ -1,0 +1,15 @@
+relationship season
+	fromColumn: fact_hours.season_label
+	toColumn: dim_season.season_label
+
+relationship weather
+	fromColumn: fact_hours.weather_label
+	toColumn: dim_weather.weather_label
+
+relationship day
+	fromColumn: fact_hours.day_type
+	toColumn: dim_day.day_type
+
+relationship date
+	fromColumn: fact_hours.dteday
+	toColumn: dim_date.date

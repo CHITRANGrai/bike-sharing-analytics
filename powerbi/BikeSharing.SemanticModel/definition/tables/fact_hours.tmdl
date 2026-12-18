@@ -1,0 +1,61 @@
+table fact_hours
+
+	column instant
+		dataType: int64
+		sourceColumn: instant
+
+	column dteday
+		dataType: string
+		sourceColumn: dteday
+
+	column year
+		dataType: int64
+		sourceColumn: year
+
+	column month
+		dataType: int64
+		sourceColumn: month
+
+	column hr
+		dataType: int64
+		sourceColumn: hr
+
+	column season_label
+		dataType: string
+		sourceColumn: season_label
+
+	column weather_label
+		dataType: string
+		sourceColumn: weather_label
+
+	column day_type
+		dataType: string
+		sourceColumn: day_type
+
+	column temp_c
+		dataType: double
+		sourceColumn: temp_c
+
+	column casual
+		dataType: int64
+		sourceColumn: casual
+
+	column registered
+		dataType: int64
+		sourceColumn: registered
+
+	column cnt
+		dataType: int64
+		sourceColumn: cnt
+
+	partition fact_hours = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\analytics-portfolio\\bike-sharing-analytics\\powerbi\\csv\\fact_hours.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+			in
+				Promoted
+
+	measure Rides = SUM(fact_hours[cnt])
+	measure 'Casual Share' = DIVIDE(SUM(fact_hours[casual]), [Rides])
