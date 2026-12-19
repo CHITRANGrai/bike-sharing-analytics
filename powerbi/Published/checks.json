@@ -1,0 +1,104 @@
+[
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Rides per hour], \"m1\", [Total rides], \"m2\", [Casual rides], \"m3\", [Member rides], \"m4\", [Casual share], \"m5\", [Hours observed], \"m6\", [Peak demand], \"m7\", [Median demand], \"m8\", [Member share], \"m9\", [Days observed], \"m10\", [Average temperature], \"m11\", [Rides per reporting day]))",
+    "expected": [
+      189.46308763450142,
+      3292679.0,
+      620017.0,
+      2672662.0,
+      0.18830168382645257,
+      17379.0,
+      977.0,
+      142.0,
+      0.8116983161735475,
+      731.0,
+      20.37647390528799,
+      4504.3488372093025
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Rides per hour], \"m1\", [Total rides], \"m2\", [Casual rides], \"m3\", [Member rides], \"m4\", [Casual share], \"m5\", [Hours observed], \"m6\", [Peak demand], \"m7\", [Median demand], \"m8\", [Member share], \"m9\", [Days observed], \"m10\", [Average temperature], \"m11\", [Rides per reporting day]), Axis1[Hour] = 16)",
+    "expected": [
+      311.9835616438356,
+      227748.0,
+      53834.0,
+      173914.0,
+      0.23637529198939178,
+      730.0,
+      783.0,
+      304.5,
+      0.7636247080106082,
+      730.0,
+      23.16331506849315,
+      311.9835616438356
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Rides per hour], \"m1\", [Total rides], \"m2\", [Casual rides], \"m3\", [Member rides], \"m4\", [Casual share], \"m5\", [Hours observed], \"m6\", [Peak demand], \"m7\", [Median demand], \"m8\", [Member share], \"m9\", [Days observed], \"m10\", [Average temperature], \"m11\", [Rides per reporting day]), Axis2[Weather] = \"clear\")",
+    "expected": [
+      204.8692718829405,
+      2338173.0,
+      462745.0,
+      1875428.0,
+      0.19790879460159705,
+      11413.0,
+      977.0,
+      159.0,
+      0.802091205398403,
+      700.0,
+      20.953216507491458,
+      3340.247142857143
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Rides per hour], \"m1\", [Total rides], \"m2\", [Casual rides], \"m3\", [Member rides], \"m4\", [Casual share], \"m5\", [Hours observed], \"m6\", [Peak demand], \"m7\", [Median demand], \"m8\", [Member share], \"m9\", [Days observed], \"m10\", [Average temperature], \"m11\", [Rides per reporting day]), Axis3[Day type] = \"working day\")",
+    "expected": [
+      193.20775389801938,
+      2292410.0,
+      303285.0,
+      1989125.0,
+      0.13229963226473448,
+      11865.0,
+      977.0,
+      151.0,
+      0.8677003677352655,
+      500.0,
+      20.674573957016438,
+      4584.82
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Rides per hour], \"m1\", [Total rides], \"m2\", [Casual rides], \"m3\", [Member rides], \"m4\", [Casual share], \"m5\", [Hours observed], \"m6\", [Peak demand], \"m7\", [Median demand], \"m8\", [Member share], \"m9\", [Days observed], \"m10\", [Average temperature], \"m11\", [Rides per reporting day]), Axis4[Season] = \"fall\")",
+    "expected": [
+      236.01623665480426,
+      1061129.0,
+      226091.0,
+      835038.0,
+      0.21306646034553764,
+      4496.0,
+      977.0,
+      199.0,
+      0.7869335396544623,
+      188.0,
+      28.96281583629893,
+      5644.303191489362
+    ]
+  },
+  {
+    "query": "EVALUATE CALCULATETABLE(ROW(\"m0\", [Rides per hour], \"m1\", [Total rides], \"m2\", [Casual rides], \"m3\", [Member rides], \"m4\", [Casual share], \"m5\", [Hours observed], \"m6\", [Peak demand], \"m7\", [Median demand], \"m8\", [Member share], \"m9\", [Days observed], \"m10\", [Average temperature], \"m11\", [Rides per reporting day]), Axis5[Date] = DATE(2011,1,1))",
+    "expected": [
+      41.041666666666664,
+      985.0,
+      331.0,
+      654.0,
+      0.33604060913705586,
+      24.0,
+      110.0,
+      35.5,
+      0.6639593908629442,
+      1.0,
+      14.110833333333332,
+      985.0
+    ]
+  }
+]

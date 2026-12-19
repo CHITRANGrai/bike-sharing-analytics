@@ -1,0 +1,19 @@
+relationship 3a607b2e-10ba-582a-9e93-6132a9b53c90
+	fromColumn: Activity.'Hour'
+	toColumn: Axis1.'Hour'
+
+relationship 733c8dcd-c971-5fcf-9cc6-1570a7df9943
+	fromColumn: Activity.'Weather'
+	toColumn: Axis2.'Weather'
+
+relationship 5c7a1508-f031-5188-8a6d-5f1abe142ae8
+	fromColumn: Activity.'Day type'
+	toColumn: Axis3.'Day type'
+
+relationship 7c8a8372-b81c-531b-9592-32f1edc5ed04
+	fromColumn: Activity.'Season'
+	toColumn: Axis4.'Season'
+
+relationship 914b2ea8-394f-5d2f-877a-bb473ec7594e
+	fromColumn: Activity.'Date'
+	toColumn: Axis5.'Date'

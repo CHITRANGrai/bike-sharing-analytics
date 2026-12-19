@@ -1,0 +1,18 @@
+table 'Axis2'
+	lineageTag: 47da039a-17f4-52dd-9511-53dec7c51339
+
+	column 'Weather'
+		dataType: string
+		lineageTag: f1f9d0d8-6583-5d54-9c48-64c445800f0c
+		summarizeBy: none
+		sourceColumn: Weather
+
+	partition 'Axis2' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\bike-sharing-analytics\powerbi\Published\csv\Axis2.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Weather", type text}}, "en-US")
+			in
+				Typed

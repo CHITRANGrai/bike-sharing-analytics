@@ -1,0 +1,121 @@
+table 'Activity'
+	lineageTag: 733922d4-aa13-54d7-823d-fe9acb7c6cda
+
+	measure 'Rides per hour' = AVERAGE(Activity[Rental count])
+		formatString: #,0.00
+		lineageTag: 76271aeb-0e9d-56c4-9d47-4cd8ed76cc90
+
+	measure 'Total rides' = SUM(Activity[Rental count])
+		formatString: #,0
+		lineageTag: 60f64f1c-8e6d-57c8-b674-bfe59c83cad0
+
+	measure 'Casual rides' = SUM(Activity[Casual])
+		formatString: #,0
+		lineageTag: e24fe358-965a-5f4b-b246-8119692c34fc
+
+	measure 'Member rides' = SUM(Activity[Registered])
+		formatString: #,0
+		lineageTag: ee812be5-6765-5e00-b34d-a1f05437c4ff
+
+	measure 'Casual share' = DIVIDE([Casual rides], [Total rides])
+		formatString: 0.00%
+		lineageTag: ec2cefb6-ae8f-5a83-a73e-d2066656841d
+
+	measure 'Hours observed' = COUNTROWS(Activity)
+		formatString: #,0
+		lineageTag: 959bd0ce-a27a-5618-ba84-10fe14698245
+
+	measure 'Peak demand' = MAX(Activity[Rental count])
+		formatString: #,0
+		lineageTag: c1d821c9-2bdb-5dd5-a4fa-d4a075d4dcaf
+
+	measure 'Median demand' = MEDIAN(Activity[Rental count])
+		formatString: #,0.00
+		lineageTag: ecd41d1b-1cfd-5905-b91a-f4bc884a9bd5
+
+	measure 'Member share' = DIVIDE([Member rides], [Total rides])
+		formatString: 0.00%
+		lineageTag: 4a593d29-724e-5cc5-a30c-cbbf886fc0ee
+
+	measure 'Days observed' = DISTINCTCOUNT(Activity[Date])
+		formatString: #,0
+		lineageTag: 6dc3cf36-69aa-5cb1-9c4b-1333bbd0080d
+
+	measure 'Average temperature' = AVERAGE(Activity[Temperature C])
+		formatString: #,0.00
+		lineageTag: a053d8ff-54a6-5ab0-9d4c-34378e0b9d29
+
+	measure 'Rides per reporting day' = DIVIDE([Total rides], [Days observed])
+		formatString: #,0.00
+		lineageTag: f0cef073-5981-5b4d-8d24-53b413ea1ff7
+
+	column 'Hour ID'
+		dataType: int64
+		lineageTag: 05591065-c728-5c39-9f3e-3b1b9e921d7a
+		summarizeBy: none
+		sourceColumn: Hour ID
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: 21e8a8cb-df95-55dc-b915-6b7ee64ddce1
+		summarizeBy: none
+		sourceColumn: Date
+		formatString: yyyy-MM-dd
+
+	column 'Hour'
+		dataType: int64
+		lineageTag: 7c4523d5-877a-5361-b5a6-f730754c8ba6
+		summarizeBy: none
+		sourceColumn: Hour
+
+	column 'Day type'
+		dataType: string
+		lineageTag: e57a7041-3319-5701-92ca-22d7358b89d8
+		summarizeBy: none
+		sourceColumn: Day type
+
+	column 'Season'
+		dataType: string
+		lineageTag: 8dd25439-024b-5085-bc7e-8271c2ff9651
+		summarizeBy: none
+		sourceColumn: Season
+
+	column 'Weather'
+		dataType: string
+		lineageTag: 8c6de743-7c9c-522c-882f-673706b07342
+		summarizeBy: none
+		sourceColumn: Weather
+
+	column 'Temperature C'
+		dataType: double
+		lineageTag: a88f024b-daad-5072-9efd-41ea137b9cf9
+		summarizeBy: none
+		sourceColumn: Temperature C
+
+	column 'Casual'
+		dataType: int64
+		lineageTag: b8d42230-bac8-56ee-9b2e-2dda04df2af3
+		summarizeBy: none
+		sourceColumn: Casual
+
+	column 'Registered'
+		dataType: int64
+		lineageTag: 631718da-b0b2-544a-b6bb-d44a366322f2
+		summarizeBy: none
+		sourceColumn: Registered
+
+	column 'Rental count'
+		dataType: int64
+		lineageTag: 6e12480b-7e53-5a27-b7a6-2fa4f5fb3ad2
+		summarizeBy: none
+		sourceColumn: Rental count
+
+	partition 'Activity' = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents("C:\Users\angry\Downloads\analytics-portfolio\bike-sharing-analytics\powerbi\Published\csv\Activity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Headers, {{"Hour ID", Int64.Type}, {"Date", type date}, {"Hour", Int64.Type}, {"Day type", type text}, {"Season", type text}, {"Weather", type text}, {"Temperature C", type number}, {"Casual", Int64.Type}, {"Registered", Int64.Type}, {"Rental count", Int64.Type}}, "en-US")
+			in
+				Typed
